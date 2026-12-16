@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html {
+  position: relative;
+}
+
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1.5rem, 5vh, 4rem) 10% 20vw;
+  display: flex;
+  flex-direction: column;
+  color: #192c3c;
+  background: #fcf6ec;
+  font-family: ui-monospace, "SF Mono", "SFMono-Regular", "Geist Mono", Menlo, Consolas, monospace;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40vw;
+  z-index: -1;
+  background: url("alpine-lake.webp") right bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 30%);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.75rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 48px;
+  gap: 1.75rem;
+  font-weight: 500;
+}
+
+main {
+  margin: auto 0;
+  padding: 2rem 0;
+}
+
+.home {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.portrait {
+  width: min(17vw, 16rem);
+  height: auto;
+  border-radius: 50%;
+}
+
+h1 {
+  margin: 0 0 1.75rem -0.04em;
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+p {
+  max-width: 62ch;
+  margin: 1em 0 0;
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.62;
+  color: #344555;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #99a0a3;
+  text-decoration-thickness: 1px;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35em;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+a:hover, a:focus-visible {
+  color: #ad4116;
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 60rem) {
+  .home {
+    flex-direction: column;
+  }
+
+  .portrait {
+    width: clamp(6rem, 24vw, 9rem);
+  }
+}
+
+@media (max-width: 50rem) {
+  body {
+    padding: 1.5rem 7% clamp(17vw, 26svh, 14rem);
+  }
+
+  body::before {
+    height: clamp(40vw, 42svh, 22rem);
+  }
+
+  nav {
+    gap: min(3vw, 1.25rem);
+    font-size: clamp(0.8125rem, 3.65vw, 1rem);
+  }
+
+  h1 {
+    font-size: min(7vw, 3rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .home h1 {
+    font-size: min(9vw, 3rem);
+  }
+}
