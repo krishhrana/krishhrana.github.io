@@ -47,7 +47,7 @@
 
       <p>In addition to this, the cascading architecture introduces a fundamental tradeoff in latency vs intelligence. Here the single LLM is responsible for both maintaining user conversation as well as performing complex tasks. They work under different latency constraints. Complex tasks require the LLM to perform multiple rounds of reasons, call external tools and combine information from multiple sources. Using intelligent models improves the reasoning and the quality of the task performed but it comes at the cost of responsiveness for continuous conversations.</p>
 
-      <p>We think of voice models as an interface to underlying raw models. This framing helps us in decoupling different responsibilities for a personal assistant. The interface can itself adapt and be personal to the user. Where needed it can delegate important or complex tasks to a remote server (in this case an LLM) keeping the UI responsive while heavy computation is performed server-side</p>
+      <p>We think of voice models as an interface to underlying raw models. This framing helps us in decoupling different responsibilities for a personal assistant. The interface can itself adapt and be personal to the user. Where needed it can delegate important or complex tasks to a remote server (in this case an LLM) keeping the UI responsive while heavy computation is performed server-side.</p>
 
       <p>Using voice instead of chat as an interface requires us to accommodate for natural human behavior while speaking.</p>
 
@@ -64,7 +64,7 @@
 
       <p>Our primary objective in design Omicron was the keep the voice model responsive even while the assistant was executing a complex user request. Additionally, the user should be able to interrupt, or modify the task mid-execution or initiate another task while waiting on the first one to complete. This drives our architectural and design decisions for Omicron.</p>
 
-      <h3 id="functional-requirements-and-architectural-constraints">1.1 Functional requirements and architectural constraints:</h3>
+      <h3 id="functional-requirements-and-architectural-constraints">1.1 Functional Requirements and Architectural Constraints</h3>
 
       <p>Consider the following conversation:</p>
 
@@ -86,10 +86,9 @@
 
       <p>In Omicron, the voice model delegates the task to a background agent that executes it asynchronously. This allows the voice model to continue listening and responding to the user while the task is in progress.</p>
 
-      <p>Additional consideration is how user interruptions are handled. When the user interrupts, we want the assistant to stop speaking immediately. However, every user interruption does not necessary imply interrupting the ongoing task. Depending on what the user says next, we may either have to start a new task, or modify an ongoing one. In our example, “Nonstop only” modifies the existing flight search, where as finding the hotel confirmation is an independent<br />
-      task that can be executed concurrently.</p>
+      <p>Additional consideration is how user interruptions are handled. When the user interrupts, we want the assistant to stop speaking immediately. However, every user interruption does not necessary imply interrupting the ongoing task. Depending on what the user says next, we may either have to start a new task, or modify an ongoing one. In our example, “Nonstop only” modifies the existing flight search, where as finding the hotel confirmation is an independent task that can be executed concurrently.</p>
 
-      <h3 id="separating-conversation-from-task-execution">1.2 Separating Conversation from Task Execution:</h3>
+      <h3 id="separating-conversation-from-task-execution">1.2 Separating Conversation from Task Execution</h3>
 
       <p>Omicron is organized into two layers with distinct responsibilities and latency requirements.</p>
 
@@ -115,11 +114,11 @@
 
       <h2 id="establishing-a-real-time-voice-session">02. Establishing a Real-Time Voice Session</h2>
 
-      <h3 id="transport-and-session-establishment">2.1 Transport and session establishment</h3>
+      <h3 id="transport-and-session-establishment">2.1 Transport and Session Establishment</h3>
 
       <p>The conversation and execution layers describe the logical separation of responsibilities in Omicron. At the infrastructure level, these responsibilities are distributed across three components. The client (iOS) manages audio capture, playback, and the user interface. The gateway (Cloudflare) handles authentication, sandbox provisioning, connection routing, and access to persistent storage. The runtime (Daytona) provides an isolated execution environment for each user, managing the Live session, conversation history, background agents, and tool execution.</p>
 
-      <p>When a user initiates a voice session, the client opens an authenticated WebSocket connection to the gateway. The gateway ensures the user's runtime is running and forwards the client's WebRTC offer to it. The runtime creates an OpenAI Live session, attaches a sideband WebSocket, and returns the WebRTC answer through the gateway. The client then establishes a direct, bidirectional audio connection with OpenAI. Once connected, audio travels directly between the phone and Live. The gateway relays text control frames.</p>
+      <p>When a user initiates a voice session, the client opens an authenticated WebSocket connection to the gateway. The gateway ensures the user’s runtime is running and forwards the client’s WebRTC offer to it. The runtime creates an OpenAI Live session, attaches a sideband WebSocket, and returns the WebRTC answer through the gateway. The client then establishes a direct, bidirectional audio connection with OpenAI. Once connected, audio travels directly between the phone and Live. The gateway relays text control frames.</p>
 
       <figure id="figure-3">
         <div class="clip">
@@ -159,7 +158,7 @@
 
       <p>Once a delegation has been captured and its context reconstructed, the runtime needs to determine how to schedule it. We separate task admission from task execution. Admission determines which worker should handle a request and how it should be incorporated into that worker’s existing state. Execution is the responsibility of the individual worker.</p>
 
-      <h4 id="ordered-task-admission">Ordered task admission</h4>
+      <h4 id="ordered-task-admission">Ordered Task Admission</h4>
 
       <p>Incoming delegations are placed into a FIFO <code>asyncio.Queue</code> maintained by the runtime. The sideband event handler captures the delegation and returns immediately, allowing it to continue processing incoming transcript fragments and provider events.</p>
 
@@ -169,7 +168,7 @@
 
       <p>Each delegation is identified by a unique <code>delegation_id</code>. Before making a task executable, the runtime persists its admission through the gateway. This provides a durable record of accepted work and allows duplicate submissions to be detected.</p>
 
-      <h4 id="concurrent-worker-execution">Concurrent worker execution</h4>
+      <h4 id="concurrent-worker-execution">Concurrent Worker Execution</h4>
 
       <p>Each worker is implemented as an independent, long-lived <code>asyncio.Task</code> running on the runtime’s event loop. It maintains its own task queue, execution state, OpenAI Conversation, and agent resources.</p>
 
@@ -222,7 +221,7 @@
         <figcaption><em>Figure 6. Two possible outcomes for D2, depending on when A1 finishes.</em> <a href="omicron/visuals/06-steering.mp4">Compare the two outcomes (0:21)</a></figcaption>
       </figure>
 
-      <h2 id="compute-allocation-and-user-isolation">04 Compute Allocation and User Isolation</h2>
+      <h2 id="compute-allocation-and-user-isolation">04. Compute Allocation and User Isolation</h2>
 
       <p>As we introduced concurrent background workers, another architectural question emerged. Where should these agents execute, and what should constitute the unit of compute allocation?</p>
 
@@ -230,9 +229,9 @@
 
       <p>Consider two users asking Omicron to retrieve their respective flight reservations from the same airline website. Both agents could execute identical browser automation instructions, yet the account they access depends entirely on the browser’s authenticated session, cookies, and local storage.</p>
 
-      <h3 id="choosing-the-isolation-boundary">4.1 Choosing the isolation boundary</h3>
+      <h3 id="choosing-the-isolation-boundary">4.1 Choosing the Isolation Boundary</h3>
 
-      <p>A shared pool of workers would allow us to distribute tasks across available compute resources and achieve higher resource utilization. However, this approach would require us to explicitly manage user isolation across every stateful component, including browser contexts, filesystem operations, authentication sessions, and connector processes. An error in any of these mechanisms could expose one user's state to another.</p>
+      <p>A shared pool of workers would allow us to distribute tasks across available compute resources and achieve higher resource utilization. However, this approach would require us to explicitly manage user isolation across every stateful component, including browser contexts, filesystem operations, authentication sessions, and connector processes. An error in any of these mechanisms could expose one user’s state to another.</p>
 
       <p>At the other extreme, provisioning an isolated environment for every task would introduce significant startup overhead, duplicate resources, and complicate state sharing between agents working on related objectives.</p>
 
@@ -249,7 +248,7 @@
         <figcaption><em>Figure 7. Each worker retains its own conversation. Workers in the same sandbox share the user’s browser state.</em></figcaption>
       </figure>
 
-      <h3 id="dynamic-compute-allocation">4.2 Dynamic compute allocation</h3>
+      <h3 id="dynamic-compute-allocation">4.2 Dynamic Compute Allocation</h3>
 
       <p>During onboarding, the gateway provisions a sandbox from a versioned runtime snapshot containing the agent server, Chromium, Playwright MCP server, WhatsApp bridge, and supporting services. Each sandbox is configured with 2 vCPUs, 2 GB of memory, and 5 GB of disk space.</p>
 
@@ -259,7 +258,7 @@
 
       <p>Subsequent voice sessions reuse the existing sandbox. If the sandbox has stopped, the gateway starts it and verifies runtime readiness before establishing the voice connection.</p>
 
-      <h3 id="resource-utilization-and-tradeoff">4.3 Resource Utilization and tradeoff</h3>
+      <h3 id="resource-utilization-and-tradeoff">4.3 Resource Utilization and Tradeoffs</h3>
 
       <p>The primary disadvantage of allocating compute per user is resource utilization. A shared execution pool can redistribute unused capacity across users, whereas a dedicated sandbox incurs overhead even when its agents are idle. Maintaining a Chromium instance and supporting connector processes further increases the baseline resource footprint.</p>
 
@@ -273,9 +272,9 @@
 
       <p>Consider a slightly more involved request.</p>
 
-      <p><em>“Check my WhatsApp messages since yesterday for the final dates of our Boston trip, compare them with my hotel reservation, and let the group know if there's a mismatch.”</em></p>
+      <p><em>“Check my WhatsApp messages since yesterday for the final dates of our Boston trip, compare them with my hotel reservation, and let the group know if there’s a mismatch.”</em></p>
 
-      <p>A single background worker can execute this entire request, carrying information across integrations within the same reasoning loop. The OpenAI Agents SDK manages tool invocation and result propagation, while the underlying integrations run inside the user's sandbox.</p>
+      <p>A single background worker can execute this entire request, carrying information across integrations within the same reasoning loop. The OpenAI Agents SDK manages tool invocation and result propagation, while the underlying integrations run inside the user’s sandbox.</p>
 
       <p>We extended the existing WhatsApp and Playwright MCP servers to address several limitations that surfaced when exposing these capabilities to autonomous agents.</p>
 
@@ -303,13 +302,13 @@
 
       <h3 id="authenticated-browser-automation">5.2 Authenticated Browser Automation</h3>
 
-      <p>Once the worker establishes the updated travel dates, it needs to access the user's reservation. While Playwright MCP already provides the primitives for navigating and interacting with websites, authenticated workflows introduce a separate concern around credential handling.</p>
+      <p>Once the worker establishes the updated travel dates, it needs to access the user’s reservation. While Playwright MCP already provides the primitives for navigating and interacting with websites, authenticated workflows introduce a separate concern around credential handling.</p>
 
       <p>We extended Playwright MCP with two native tools, <code>browser_list_login_accounts</code> and <code>browser_login</code>.</p>
 
-      <p>The worker discovers available accounts and identifies the login fields through Playwright's accessibility snapshot. It passes the account identifier and element references to <code>browser_login</code>. The Playwright process retrieves the requested credentials directly from the gateway following runtime authentication and account-level permission checks, then populates the corresponding fields.</p>
+      <p>The worker discovers available accounts and identifies the login fields through Playwright’s accessibility snapshot. It passes the account identifier and element references to <code>browser_login</code>. The Playwright process retrieves the requested credentials directly from the gateway following runtime authentication and account-level permission checks, then populates the corresponding fields.</p>
 
-      <p>This keeps credential values out of the tool arguments and responses while preserving the worker's flexibility to navigate multi-step authentication flows, handle dynamic forms, and verify successful login.</p>
+      <p>This keeps credential values out of the tool arguments and responses while preserving the worker’s flexibility to navigate multi-step authentication flows, handle dynamic forms, and verify successful login.</p>
 
       <figure id="figure-9">
         <picture>
@@ -320,7 +319,7 @@
         <figcaption><em>Figure 9. Playwright receives the credentials. The tool returns the status and field names to the model.</em></figcaption>
       </figure>
 
-      <p>We also modified the Playwright extension to close the tabs associated with each MCP connection upon disconnect. This allows concurrent workers to reuse the user's authenticated browser profile without accumulating tabs across executions.</p>
+      <p>We also modified the Playwright extension to close the tabs associated with each MCP connection upon disconnect. This allows concurrent workers to reuse the user’s authenticated browser profile without accumulating tabs across executions.</p>
 
       <h3 id="handling-side-effects-and-execution-failures">5.3 Handling Side Effects and Execution Failures</h3>
 
@@ -328,7 +327,7 @@
 
       <p>A failed message retrieval can generally be retried. A failed message send is ambiguous. WhatsApp may have accepted the message before the MCP connection terminated, leaving the worker without an acknowledgement.</p>
 
-      <p>We decoupled the lifecycle of MCP connections from the worker's conversation. Connections are scoped to individual runs, while the conversation persists across subsequent executions. If a connection fails, the runtime can reconstruct the worker's resources on the next run without automatically replaying the original request.</p>
+      <p>We decoupled the lifecycle of MCP connections from the worker’s conversation. Connections are scoped to individual runs, while the conversation persists across subsequent executions. If a connection fails, the runtime can reconstruct the worker’s resources on the next run without automatically replaying the original request.</p>
 
       <p>This distinction allows us to recover from transport failures while preserving execution context and avoiding blind retries of operations with external side effects.</p>
 
@@ -336,7 +335,7 @@
 
       <h3 id="execution-ownership-and-leases">6.1 Execution Ownership and Leases</h3>
 
-      <p>A background agent can continue executing long after the user disconnects from a voice session. This introduces a challenge for the gateway. If the runtime crashes midway through execution, there is no longer a process responsible for reporting the task's completion or failure. Without a recovery mechanism, the task could remain in the <code>running</code> state indefinitely.</p>
+      <p>A background agent can continue executing long after the user disconnects from a voice session. This introduces a challenge for the gateway. If the runtime crashes midway through execution, there is no longer a process responsible for reporting the task’s completion or failure. Without a recovery mechanism, the task could remain in the <code>running</code> state indefinitely.</p>
 
       <p>We address this using a lease-based ownership model. A lease grants a runtime process exclusive permission to execute background tasks for a given user runtime for a limited period of time.</p>
 
@@ -364,7 +363,7 @@
 
       <p>A different failure scenario arises when a worker successfully completes its task but the gateway is temporarily unavailable. At this point, the execution outcome is known, and repeating the computation would be unnecessary.</p>
 
-      <p>We implemented a persistent outbox within the runtime. Upon completion, the worker journals its result, including the original request, subsequent corrections, execution metadata, and full output, to the sandbox's local filesystem.</p>
+      <p>We implemented a persistent outbox within the runtime. Upon completion, the worker journals its result, including the original request, subsequent corrections, execution metadata, and full output, to the sandbox’s local filesystem.</p>
 
       <p>The journal is written to a temporary file, flushed using <code>fsync</code>, and atomically linked into the outbox directory. We also flush the parent directory to persist the directory entry. These operations execute on a separate thread to prevent filesystem latency from blocking the event loop shared with the voice session.</p>
 
@@ -382,7 +381,7 @@
 
       <p>Persisting a result and communicating it to the user have different delivery requirements.</p>
 
-      <p>When a worker completes its execution, the runtime captures the currently connected voice session's identifier. Once the gateway confirms persistence, the runtime delivers the result over the sideband connection, provided the same voice session is still active.</p>
+      <p>When a worker completes its execution, the runtime captures the currently connected voice session’s identifier. Once the gateway confirms persistence, the runtime delivers the result over the sideband connection, provided the same voice session is still active.</p>
 
       <p>We track delivery attempts independently for each result within a session. If an acknowledgement is lost after submitting a result to the voice model, we avoid automatically resubmitting it, since the model may have already started communicating the result to the user.</p>
 
@@ -399,6 +398,10 @@
         </div>
         <figcaption><em>Figure 11. If the call ends before confirmation, A1 stays in history and the runtime skips voice delivery.</em> <a href="omicron/visuals/11-outbox.mp4">Follow the retry (0:22)</a></figcaption>
       </figure>
+
+      <h2 id="conclusion">07. Conclusion</h2>
+
+      <p>We built Omicron to preserve the order of a conversation without forcing tasks to finish in that order. When the user says “Nonstop only,” the runtime needs to know which flight search to update. The hotel confirmation can still come back first, and the voice model can share it while the flight worker is comparing fares. If the user hangs up at that point, the worker can finish the search and save the result for later.</p>
     </article>
   </main>
   <template id="video-controls">
