@@ -1,8 +1,8 @@
 # Building Omicron Voice Assistant
 
-[Watch the system walkthrough (2:48)](visuals/Omicron-walkthrough.mp4)
-
 [Try Omicron on TestFlight](https://testflight.apple.com/join/PDDVPbPr)
+
+[Watch the system walkthrough (2:48)](visuals/Omicron-walkthrough.mp4)
 
 Humans are very good at naturally having conversations. We can effortlessly know when to interrupt and handoff the floor in a conversation and naturally adapt to new information. Much of this happens subconsciously during a conversation.
 
