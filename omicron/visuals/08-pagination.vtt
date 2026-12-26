@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Office and Family fill page one. The highest message row ID is 42.
+
+00:00:03.500 --> 00:00:07.500
+Boston receives a message at 09:31. SQLite assigns it row ID 43.
+
+00:00:07.500 --> 00:00:11.500
+Recomputing the order puts Boston ahead of Family. Page two misses it.
+
+00:00:11.500 --> 00:00:15.500
+Apply the original limit before grouping. Boston keeps its 09:08 timestamp.
+
+00:00:15.500 --> 00:00:19.000
+The bounded scan returns Boston and Running. A fresh scan sees the 09:31 message.

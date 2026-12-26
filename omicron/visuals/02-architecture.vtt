@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+“Find my hotel email.” The phone streams the request to Live over WebRTC.
+
+00:00:04.000 --> 00:00:08.000
+Live emits a delegation with an ID and an audio cutoff.
+
+00:00:08.000 --> 00:00:12.000
+The runtime freezes the instruction and assigns the hotel lookup to worker B.
+
+00:00:12.000 --> 00:00:16.000
+The runtime reports tool activity through the gateway while the search runs.
+
+00:00:16.000 --> 00:00:20.000
+The runtime posts the result over HTTP and waits for the gateway to confirm the write.
+
+00:00:20.000 --> 00:00:24.000
+If the call active at completion is still open, the runtime sends the result as commentary.
+
+00:00:24.000 --> 00:00:28.000
+Live reports the hotel confirmation over the existing audio connection.

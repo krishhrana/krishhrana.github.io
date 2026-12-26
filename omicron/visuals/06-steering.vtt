@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Worker A is checking fares in run A1 when the user adds “nonstop only.”
+
+00:00:04.000 --> 00:00:08.000
+If A1 is still active, the worker asks the SDK to stop after this turn.
+
+00:00:08.000 --> 00:00:12.000
+The current tool call can finish. The worker captures the run state and adds D2.
+
+00:00:12.000 --> 00:00:16.000
+A1 resumes with the earlier tool result and the new constraint.
+
+00:00:16.000 --> 00:00:21.000
+If A1 has already finished, D2 starts A2 in the same conversation.

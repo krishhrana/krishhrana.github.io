@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+iOS sends its SDP offer. The gateway routes it to the user’s runtime.
+
+00:00:04.000 --> 00:00:07.500
+The runtime requests a Live session with the offer and the voice configuration.
+
+00:00:07.500 --> 00:00:10.500
+Live returns an SDP answer for the phone and a session ID for the runtime.
+
+00:00:10.500 --> 00:00:14.500
+The runtime opens a sideband WebSocket with the session ID and starts reading events.
+
+00:00:14.500 --> 00:00:18.000
+The gateway relays the answer to iOS, which sets the remote description.
+
+00:00:18.000 --> 00:00:21.000
+The phone and Live exchange audio directly over WebRTC.

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+The user asks for a flight. Worker A starts comparing fares.
+
+00:00:03.500 --> 00:00:07.000
+“Nonstop only” changes the search already running on A.
+
+00:00:07.000 --> 00:00:10.500
+Worker B looks for the hotel confirmation while A waits for fares.
+
+00:00:10.500 --> 00:00:13.500
+The hotel confirmation is ready. Live can report it while A is still working.
+
+00:00:13.500 --> 00:00:16.000
+The flight search returns options that meet the revised constraint.

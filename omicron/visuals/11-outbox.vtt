@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+The worker finishes A1. The runtime saves its result to the local outbox.
+
+00:00:03.500 --> 00:00:07.000
+The gateway commits A1 and its task outcome in one transaction.
+
+00:00:07.000 --> 00:00:10.500
+The acknowledgement is lost. A1 remains in the outbox.
+
+00:00:10.500 --> 00:00:14.500
+The writer resends the saved result with the same ID. No tool runs again.
+
+00:00:14.500 --> 00:00:18.000
+The gateway recognizes A1 and confirms the existing record.
+
+00:00:18.000 --> 00:00:22.000
+The same call is still active. The runtime attempts one announcement.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Process A acquires a 60-second lease from the gateway.
+
+00:00:03.500 --> 00:00:08.000
+Renewals at 15 and 30 seconds move the deadline to 75 and then 90 seconds.
+
+00:00:08.000 --> 00:00:11.500
+A loses contact with the gateway. Its last confirmed deadline still applies.
+
+00:00:11.500 --> 00:00:15.000
+At 60 seconds B asks to take over. A’s lease still has 30 seconds left.
+
+00:00:15.000 --> 00:00:18.000
+At its deadline A stops its workers. The gateway can now accept a new owner.
+
+00:00:18.000 --> 00:00:21.000
+B acquires the lease. The gateway marks unfinished work as interrupted.

@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+The user asks for a flight. Worker A starts comparing fares.
+
+00:00:03.500 --> 00:00:07.000
+“Nonstop only” changes the search already running on A.
+
+00:00:07.000 --> 00:00:10.500
+Worker B looks for the hotel confirmation while A waits for fares.
+
+00:00:10.500 --> 00:00:13.500
+The hotel confirmation is ready. Live can report it while A is still working.
+
+00:00:13.500 --> 00:00:16.000
+The flight search returns options that meet the revised constraint.
+
+00:00:16.000 --> 00:00:20.000
+“Find my hotel email.” The phone streams the request to Live over WebRTC.
+
+00:00:20.000 --> 00:00:24.000
+Live emits a delegation with an ID and an audio cutoff.
+
+00:00:24.000 --> 00:00:28.000
+The runtime freezes the instruction and assigns the hotel lookup to worker B.
+
+00:00:28.000 --> 00:00:32.000
+The runtime reports tool activity through the gateway while the search runs.
+
+00:00:32.000 --> 00:00:36.000
+The runtime posts the result over HTTP and waits for the gateway to confirm the write.
+
+00:00:36.000 --> 00:00:40.000
+If the call active at completion is still open, the runtime sends the result as commentary.
+
+00:00:40.000 --> 00:00:44.000
+Live reports the hotel confirmation over the existing audio connection.
+
+00:00:44.000 --> 00:00:48.000
+iOS sends its SDP offer. The gateway routes it to the user’s runtime.
+
+00:00:48.000 --> 00:00:51.500
+The runtime requests a Live session with the offer and the voice configuration.
+
+00:00:51.500 --> 00:00:54.500
+Live returns an SDP answer for the phone and a session ID for the runtime.
+
+00:00:54.500 --> 00:00:58.500
+The runtime opens a sideband WebSocket with the session ID and starts reading events.
+
+00:00:58.500 --> 00:01:02.000
+The gateway relays the answer to iOS, which sets the remote description.
+
+00:01:02.000 --> 00:01:05.000
+The phone and Live exchange audio directly over WebRTC.
+
+00:01:05.000 --> 00:01:08.500
+Only fragments that end by the cutoff qualify.
+
+00:01:08.500 --> 00:01:12.000
+At 4,040 ms, the correction is still incomplete.
+
+00:01:12.000 --> 00:01:15.500
+From 4,050 ms onward, the entire correction qualifies.
+
+00:01:15.500 --> 00:01:19.000
+“And find” has started. The worker still receives only the correction.
+
+00:01:19.000 --> 00:01:22.000
+The third fragment now qualifies. The final one is still excluded.
+
+00:01:22.000 --> 00:01:25.000
+At 5,830 ms, both requests are in the same message.
+
+00:01:25.000 --> 00:01:29.000
+Worker A is checking fares in run A1 when the user adds “nonstop only.”
+
+00:01:29.000 --> 00:01:33.000
+If A1 is still active, the worker asks the SDK to stop after this turn.
+
+00:01:33.000 --> 00:01:37.000
+The current tool call can finish. The worker captures the run state and adds D2.
+
+00:01:37.000 --> 00:01:41.000
+A1 resumes with the earlier tool result and the new constraint.
+
+00:01:41.000 --> 00:01:46.000
+If A1 has already finished, D2 starts A2 in the same conversation.
+
+00:01:46.000 --> 00:01:49.500
+Office and Family fill page one. The highest message row ID is 42.
+
+00:01:49.500 --> 00:01:53.500
+Boston receives a message at 09:31. SQLite assigns it row ID 43.
+
+00:01:53.500 --> 00:01:57.500
+Recomputing the order puts Boston ahead of Family. Page two misses it.
+
+00:01:57.500 --> 00:02:01.500
+Apply the original limit before grouping. Boston keeps its 09:08 timestamp.
+
+00:02:01.500 --> 00:02:05.000
+The bounded scan returns Boston and Running. A fresh scan sees the 09:31 message.
+
+00:02:05.000 --> 00:02:08.500
+Process A acquires a 60-second lease from the gateway.
+
+00:02:08.500 --> 00:02:13.000
+Renewals at 15 and 30 seconds move the deadline to 75 and then 90 seconds.
+
+00:02:13.000 --> 00:02:16.500
+A loses contact with the gateway. Its last confirmed deadline still applies.
+
+00:02:16.500 --> 00:02:20.000
+At 60 seconds B asks to take over. A’s lease still has 30 seconds left.
+
+00:02:20.000 --> 00:02:23.000
+At its deadline A stops its workers. The gateway can now accept a new owner.
+
+00:02:23.000 --> 00:02:26.000
+B acquires the lease. The gateway marks unfinished work as interrupted.
+
+00:02:26.000 --> 00:02:29.500
+The worker finishes A1. The runtime saves its result to the local outbox.
+
+00:02:29.500 --> 00:02:33.000
+The gateway commits A1 and its task outcome in one transaction.
+
+00:02:33.000 --> 00:02:36.500
+The acknowledgement is lost. A1 remains in the outbox.
+
+00:02:36.500 --> 00:02:40.500
+The writer resends the saved result with the same ID. No tool runs again.
+
+00:02:40.500 --> 00:02:44.000
+The gateway recognizes A1 and confirms the existing record.
+
+00:02:44.000 --> 00:02:48.000
+The same call is still active. The runtime attempts one announcement.

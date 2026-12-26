@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Only fragments that end by the cutoff qualify.
+
+00:00:03.500 --> 00:00:07.000
+At 4,040 ms, the correction is still incomplete.
+
+00:00:07.000 --> 00:00:10.500
+From 4,050 ms onward, the entire correction qualifies.
+
+00:00:10.500 --> 00:00:14.000
+“And find” has started. The worker still receives only the correction.
+
+00:00:14.000 --> 00:00:17.000
+The third fragment now qualifies. The final one is still excluded.
+
+00:00:17.000 --> 00:00:20.000
+At 5,830 ms, both requests are in the same message.
