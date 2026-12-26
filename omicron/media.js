@@ -101,7 +101,7 @@ for (const video of videos) {
 }
 
 const walkthrough = document.getElementById("walkthrough");
-const openWalkthrough = walkthrough.previousElementSibling.querySelector("a");
+const openWalkthrough = walkthrough.previousElementSibling.querySelector('a[href$=".mp4"]');
 const label = openWalkthrough.textContent;
 openWalkthrough.setAttribute("aria-expanded", "false");
 openWalkthrough.setAttribute("aria-controls", walkthrough.id);

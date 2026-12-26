@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="omicron/article.css" />
   <link rel="alternate" type="text/markdown" href="omicron/Building-Omicron-Voice-Assistant.md" />
   <script defer src="omicron/media.js"></script>
+  <script defer src="omicron/contents.js"></script>
 </head>
 
 <body>
@@ -28,7 +29,7 @@
     <article>
       <h1>Building Omicron Voice Assistant</h1>
 
-      <p><a href="omicron/visuals/Omicron-walkthrough.mp4">Watch the system walkthrough (2:48)</a></p>
+      <p><a href="omicron/visuals/Omicron-walkthrough.mp4">Watch the system walkthrough (2:48)</a> <a class="testflight" href="https://testflight.apple.com/join/PDDVPbPr">Try Omicron on TestFlight</a></p>
       <div class="clip" id="walkthrough" hidden>
         <video controls muted playsinline preload="none" data-duration="168" aria-label="Omicron system walkthrough">
           <source media="(max-width: 44rem)" src="omicron/visuals/portrait/Omicron-walkthrough.mp4" type="video/mp4" />
@@ -36,6 +37,21 @@
           <track kind="captions" src="omicron/visuals/Omicron-walkthrough.vtt" srclang="en" label="English" />
         </video>
       </div>
+
+      <nav class="contents" aria-label="Table of contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+            <li><a href="#designing-the-system">Designing the System</a></li>
+            <li><a href="#establishing-a-real-time-voice-session">Establishing a Real-Time Voice Session</a></li>
+            <li><a href="#asynchronous-agent-orchestration">Asynchronous Agent Orchestration</a></li>
+            <li><a href="#compute-allocation-and-user-isolation">Compute Allocation and User Isolation</a></li>
+            <li><a href="#tool-calling">Tool Calling</a></li>
+            <li><a href="#execution-guarantees-and-failure-recovery">Execution Guarantees and Failure Recovery</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ol>
+        </details>
+      </nav>
 
       <p>Humans are very good at naturally having conversations. We can effortlessly know when to interrupt and handoff the floor in a conversation and naturally adapt to new information. Much of this happens subconsciously during a conversation.</p>
 

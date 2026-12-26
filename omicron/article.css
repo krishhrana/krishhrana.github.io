@@ -57,6 +57,117 @@ article h1 {
 article h1 + p {
   margin-block: 0 2em;
   font-size: 0.93em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em 1.6em;
+  font-weight: 500;
+}
+
+.testflight::after {
+  content: " ↗";
+}
+
+.contents {
+  display: block;
+  min-height: 0;
+  margin-block: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.contents summary {
+  width: fit-content;
+  padding-block: 0.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.contents summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin: 0 0 0.18rem 0.65rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.contents details[open] summary::after {
+  transform: translateY(0.15rem) rotate(225deg);
+}
+
+.contents ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+}
+
+.contents li + li {
+  margin-top: 0;
+}
+
+.contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.6rem;
+  min-height: 0;
+  color: #606267;
+  text-wrap: balance;
+}
+
+.contents a::before {
+  content: counter(list-item, decimal-leading-zero);
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: #717378;
+}
+
+.contents a:is(:hover, :focus-visible, [aria-current]),
+.contents a[aria-current]::before {
+  color: #000;
+}
+
+.contents a[aria-current] {
+  font-weight: 600;
+}
+
+@media (min-width: 64rem) {
+  main {
+    margin-inline: -5vw;
+  }
+
+  article {
+    --contents-width: clamp(12rem, 15vw, 14.5rem);
+    --contents-gap: clamp(2rem, 3vw, 3.5rem);
+    position: relative;
+    margin-inline-start: max(50% - 21rem, var(--contents-width) + var(--contents-gap));
+  }
+
+  .contents {
+    position: absolute;
+    inset-block: 0;
+    right: calc(100% + var(--contents-gap));
+    width: var(--contents-width);
+    margin: 0;
+  }
+
+  .contents details {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
 }
 
 article :is(h2, h3, h4) {
